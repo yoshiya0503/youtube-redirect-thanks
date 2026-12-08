@@ -1,5 +1,7 @@
 node_modules/
 .DS_Store
-# 認証情報は ~/.config/youtube-redirect-thanks/ に置く。念のためリポジトリ直下も除外
+# 鍵・トークン・設定・ログの置き場。絶対にコミットしない
+/secrets/
+# 念のため、置き場所を間違えた場合も除外
 client_secret*.json
 token.json

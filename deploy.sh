@@ -10,6 +10,10 @@ TEMPLATE="$OC/templates/custom/redirect-thanks"
 
 mkdir -p "$PLUGIN" "$TEMPLATE"
 rsync -a --delete "$SRC/plugin.js" "$SRC/lib" "$PLUGIN/"
+# 鍵と設定はコピーせず、プロジェクト側の secrets/ を指す
+mkdir -p "$SRC/secrets"
+chmod 700 "$SRC/secrets"
+printf '%s\n' "$SRC/secrets" > "$PLUGIN/home.txt"
 rsync -a --delete "$SRC/template/" "$TEMPLATE/"
 echo "plugin   -> $PLUGIN"
 echo "template -> $TEMPLATE"

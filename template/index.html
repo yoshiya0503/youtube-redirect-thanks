@@ -21,7 +21,7 @@
       border: 1px solid rgba(255, 255, 255, .22);
       box-shadow: 0 18px 60px rgba(0, 0, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .18);
       opacity: 0; transform: translateY(-60px) scale(.9);
-      zoom: var(--size, .45);
+      zoom: var(--size, .65);
     }
     .card.in { animation: in .7s cubic-bezier(.2, 1.4, .4, 1) forwards; }
     .card.out { animation: out .6s ease-in forwards; }
@@ -64,7 +64,7 @@
 
     const stage = document.getElementById('stage')
     const params = new URLSearchParams(location.search)
-    // ?size=0.6 のようにカードの大きさを変えられる（既定 0.45）
+    // ?size=0.6 のようにカードの大きさを変えられる（既定 0.65）
     const size = Number(params.get('size'))
     if (size > 0) document.documentElement.style.setProperty('--size', size)
     const fit = () => document.documentElement.style.setProperty('--fit', innerWidth / 1920)
@@ -130,7 +130,9 @@
         try {
           const res = await fetch(after == null ? PLUGIN : `${PLUGIN}?after=${after}`, { cache: 'no-store' })
           if (res.ok) {
-            const data = await res.json()
+            // わんコメはプラグインの戻り値を {code, response} のまま返す
+            const raw = await res.json()
+            const data = raw.response || raw
             // 初回は現在位置だけ覚える（ソース読み込み前の分を再生しない）
             if (after != null) for (const ev of data.events || []) queue.push(ev)
             // プラグイン再起動でIDが巻き戻ったら位置を合わせ直す

@@ -12,7 +12,7 @@ YouTubeチャット ──(バナーを監視)──▶ プラグイン（わん
 ## 初回セットアップ
 
 1. GCPコンソールでOAuthクライアント（種類: デスクトップアプリ）を作り、JSONを
-   `~/.config/youtube-redirect-thanks/client_secret.json` に置く。
+   このリポジトリ直下の `secrets/client_secret.json` に置く（`secrets/` はgitの対象外）。
    - YouTube Data API v3 を有効にしたプロジェクトで作る
    - OAuth同意画面の公開ステータスは「本番環境」にする（「テスト」のままだと7日で認証が切れる）
 2. `node cli.js auth` を実行し、ブラウザで**配信チャンネルのアカウント**を選んで許可する
@@ -29,7 +29,7 @@ YouTubeチャット ──(バナーを監視)──▶ プラグイン（わん
 
 ## 設定
 
-`~/.config/youtube-redirect-thanks/config.json`
+`secrets/config.json`（初回実行時に自動で作られる）
 
 | キー | 既定値 | 意味 |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ YouTubeチャット ──(バナーを監視)──▶ プラグイン（わん
 - バナーにはリダイレクト元の名前とアイコンしか入っていない。URLは名前でチャンネル検索し、
   アイコンが一致するか同名が1件だけのときだけ付ける（別人のURLを貼らないため）。
 - 同じ配信で同じ人へのお礼は1回だけ。自分が送ったリダイレクトには反応しない。
-- 受け取ったバナーの生データは `~/.config/youtube-redirect-thanks/redirects.jsonl` に残る。
+- 受け取ったバナーの生データは `secrets/redirects.jsonl` に残る。
 - APIクォータ: 1回のお礼で約150ユニット（検索100＋投稿50）。
 
 ## 開発
