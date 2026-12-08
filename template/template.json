@@ -1,0 +1,8 @@
+{
+  "name": "リダイレクトお礼演出",
+  "author": "yoshiya0503",
+  "version": "0.1.0",
+  "entrypoint": "index.html",
+  "description": "YouTubeのライブリダイレクトを受けたときに、送ってくれた人のアイコンと名前を画面に出す演出です。「リダイレクトお礼」プラグインと組で使います。OBSのブラウザソースは1920x1080推奨。",
+  "display_name": "リダイレクトお礼演出"
+}

@@ -1,0 +1,14 @@
+{
+  "name": "youtube-redirect-thanks",
+  "version": "0.1.0",
+  "private": true,
+  "description": "YouTubeのライブリダイレクトを受けたら、お礼コメントを自動投稿して配信画面に演出を出す（わんコメ用プラグイン＋テンプレート）",
+  "main": "plugin.js",
+  "scripts": {
+    "test": "node --test",
+    "deploy": "./deploy.sh"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

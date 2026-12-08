@@ -1,0 +1,5 @@
+node_modules/
+.DS_Store
+# 認証情報は ~/.config/youtube-redirect-thanks/ に置く。念のためリポジトリ直下も除外
+client_secret*.json
+token.json
